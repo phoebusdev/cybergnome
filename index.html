@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydro-Logic System v1.01 | Hardware Primer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .blueprint-grid {
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px),
+            linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Custom Scrollbar for technical feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white border-b-4 border-blue-500 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wider">Hydro-Logic System</h1>
+                <p class="text-slate-400 text-xs mono mt-1">HARDWARE DESIGN v1.01 // NON-COMMERCIAL</p>
+            </div>
+            <div class="hidden md:block">
+                <span class="bg-blue-600 text-xs font-bold px-2 py-1 rounded text-white">AI-FIRST ARCHITECTURE</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- 1. System Overview -->
+        <section id="overview">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 border-l-4 border-blue-500 pl-3">1. System Overview</h2>
+                <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                    This is a "headless" irrigation controller. It doesn't have a screen or buttons. Instead, it connects to Wi-Fi and takes orders from an AI. It is designed for <strong>"Human-in-the-Loop"</strong> optimization.
+                </p>
+                
+                <!-- Core Philosophy Cards -->
+                <div class="grid md:grid-cols-3 gap-4 mt-8">
+                    <div class="bg-slate-50 p-5 rounded border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-microchip text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Software</h3>
+                        <p class="text-sm text-slate-500 mt-1">Controls <span class="font-bold text-slate-700">Time</span></p>
+                        <p class="text-xs text-slate-400 mt-2">When to water and for how long.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-hand-holding-water text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Human</h3>
+                        <p class="text-sm text-slate-500 mt-1">Controls <span class="font-bold text-slate-700">Distribution</span></p>
+                        <p class="text-xs text-slate-400 mt-2">You tweak the "click" emitters to balance water flow per plant.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-brain text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">AI</h3>
+                        <p class="text-sm text-slate-500 mt-1">Calculates <span class="font-bold text-slate-700">Schedule</span></p>
+                        <p class="text-xs text-slate-400 mt-2">Analyzes sensor data to optimize the next cycle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Schematics -->
+        <section id="schematic">
+             <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-blue-500 pl-3">2. How It Works</h2>
+             
+             <!-- 2a. Logic Schematic -->
+             <div class="mb-8">
+                 <h3 class="text-lg font-bold text-slate-700 mb-2 flex items-center">
+                    <span class="bg-slate-200 text-slate-600 text-xs px-2 py-1 rounded mr-2">FIGURE 2.1</span>
+                    Logic & Power Flow
+                 </h3>
+                 <div class="bg-slate-900 rounded-lg p-4 md:p-8 shadow-inner overflow-hidden relative">
+                    <div class="absolute top-2 right-4 text-xs text-slate-500 mono">SCHEMATIC VIEW</div>
+                    <!-- SVG Diagram 1 (Logic) -->
+                    <svg viewBox="0 0 800 450" class="w-full h-auto text-white font-sans">
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+                            </marker>
+                        </defs>
+                        <!-- Power Source -->
+                        <g transform="translate(50, 180)">
+                            <rect x="0" y="0" width="100" height="80" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                            <text x="50" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="14">12V DC</text>
+                            <text x="50" y="55" text-anchor="middle" fill="#94a3b8" font-size="12">Power Supply</text>
+                        </g>
+                        <!-- Power Split Lines -->
+                        <line x1="150" y1="220" x2="200" y2="220" stroke="#f59e0b" stroke-width="3" />
+                        <!-- Buck Converter -->
+                        <g transform="translate(200, 100)">
+                            <rect x="0" y="0" width="120" height="70" rx="4" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                            <text x="60" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Buck Converter</text>
+                            <text x="60" y="50" text-anchor="middle" fill="#3b82f6" font-size="10">12V &rarr; 5V</text>
+                        </g>
+                         <!-- Wire to Buck -->
+                        <path d="M 180 220 L 180 135 L 200 135" fill="none" stroke="#f59e0b" stroke-width="2" />
+                        <!-- Relay Module -->
+                        <g transform="translate(200, 270)">
+                            <rect x="0" y="0" width="120" height="80" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+                            <text x="60" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Relay Switch</text>
+                            <text x="60" y="50" text-anchor="middle" fill="#ef4444" font-size="10">Controls Valve</text>
+                        </g>
+                        <!-- Wire to Relay -->
+                        <path d="M 180 220 L 180 310 L 200 310" fill="none" stroke="#f59e0b" stroke-width="2" />
+                        <!-- ESP32 -->
+                        <g transform="translate(400, 80)">
+                            <rect x="0" y="0" width="140" height="280" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="3"/>
+                            <text x="70" y="30" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="16">ESP32</text>
+                            <text x="70" y="50" text-anchor="middle" fill="#94a3b8" font-size="12">The Brain</text>
+                            <text x="10" y="100" fill="#94a3b8" font-size="10" class="mono">VIN (5V)</text>
+                            <text x="10" y="240" fill="#94a3b8" font-size="10" class="mono">GPIO 26</text>
+                            <text x="130" y="150" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">GPIO 32-39</text>
+                        </g>
+                        <!-- 5V Power to ESP -->
+                        <line x1="320" y1="135" x2="360" y2="135" stroke="#3b82f6" stroke-width="2" />
+                        <path d="M 360 135 L 360 180 L 400 180" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+                        <!-- Control Signal to Relay -->
+                        <path d="M 400 320 L 360 320 L 360 310 L 320 310" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow)" />
+                        <!-- Solenoid Valve -->
+                        <g transform="translate(50, 350)">
+                            <circle cx="50" cy="40" r="35" fill="#334155" stroke="#ef4444" stroke-width="2"/>
+                            <text x="50" y="45" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Valve</text>
+                            <rect x="35" y="-10" width="30" height="10" fill="none" stroke="#fbbf24" stroke-width="1" />
+                            <text x="50" y="-15" text-anchor="middle" fill="#fbbf24" font-size="10">Diode</text>
+                        </g>
+                        <!-- Wiring to Valve -->
+                        <path d="M 260 350 L 260 390 L 85 390" fill="none" stroke="#ef4444" stroke-width="2" />
+                        <!-- Sensors -->
+                        <g transform="translate(600, 150)">
+                            <rect x="0" y="0" width="100" height="140" rx="4" fill="#334155" stroke="#a8a29e" stroke-width="2"/>
+                            <text x="50" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Sensors</text>
+                            <text x="50" y="50" text-anchor="middle" fill="#a8a29e" font-size="10">Moisture x5</text>
+                            <text x="50" y="120" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">3.3V ONLY</text>
+                        </g>
+                        <!-- Sensor Wires -->
+                        <path d="M 540 220 L 600 220" fill="none" stroke="#a8a29e" stroke-width="2" marker-end="url(#arrow)" />
+                    </svg>
+                 </div>
+                 <p class="text-sm text-slate-500 mt-2 italic">Figure 2.1: Yellow lines are High Voltage (12V). Blue is Regulated (5V). Green is Data.</p>
+             </div>
+
+             <!-- 2b. Physical Layout Schematic (NEW) -->
+             <div>
+                <h3 class="text-lg font-bold text-slate-700 mb-2 flex items-center">
+                   <span class="bg-slate-200 text-slate-600 text-xs px-2 py-1 rounded mr-2">FIGURE 2.2</span>
+                   Physical Layout (Plumbing & Plants)
+                </h3>
+                <div class="bg-blue-50 rounded-lg p-4 md:p-8 shadow-inner border border-blue-100 overflow-hidden relative">
+                   <div class="absolute top-2 right-4 text-xs text-blue-400 mono">INFOGRAPHIC VIEW</div>
+                   
+                   <!-- SVG Diagram 2 (Physical) -->
+                   <svg viewBox="0 0 800 400" class="w-full h-auto font-sans">
+                       
+                       <!-- Background Ground Line -->
+                       <rect x="0" y="350" width="800" height="50" fill="#e2e8f0" />
+                       
+                       <!-- Controller Box (Top Left) -->
+                       <g transform="translate(50, 30)">
+                           <rect x="0" y="0" width="100" height="80" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                           <circle cx="80" cy="20" r="5" fill="#10b981" /> <!-- LED -->
+                           <text x="15" y="45" fill="#334155" font-weight="bold" font-size="12">Controller</text>
+                           <text x="15" y="60" fill="#64748b" font-size="10">Wi-Fi Active</text>
+                       </g>
+
+                       <!-- Water Faucet -->
+                       <g transform="translate(50, 200)">
+                           <path d="M 10 0 L 10 40 L 40 40" stroke="#3b82f6" stroke-width="8" fill="none"/>
+                           <path d="M 10 0 L 0 10 L 20 10 Z" fill="#3b82f6" /> <!-- Handle -->
+                           <text x="5" y="-15" fill="#3b82f6" font-size="12" font-weight="bold">Tap</text>
+                       </g>
+
+                       <!-- Solenoid Valve (Physical) -->
+                       <g transform="translate(90, 220)">
+                           <rect x="0" y="0" width="40" height="40" rx="2" fill="#1e293b" />
+                           <rect x="15" y="-10" width="10" height="15" fill="#ef4444" /> <!-- Solenoid coil -->
+                           <text x="20" y="55" text-anchor="middle" fill="#1e293b" font-size="10">Valve</text>
+                           <!-- Wire to Controller -->
+                           <path d="M 20 -10 C 20 -50, 100 110, 60 -110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4" fill="none"/>
+                       </g>
+
+                       <!-- Main Water Line -->
+                       <path d="M 130 240 L 750 240" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                       <text x="400" y="230" text-anchor="middle" fill="#64748b" font-size="10">1/2" Main Distribution Line</text>
+
+                       <!-- Plant 1 -->
+                       <g transform="translate(200, 280)">
+                           <!-- Pot -->
+                           <path d="M 10 0 L 90 0 L 80 100 L 20 100 Z" fill="#d97706" />
+                           <!-- Plant -->
+                           <path d="M 50 0 L 50 -80 Q 20 -100 20 -60 Q 50 -20 50 0 Q 80 -100 80 -50 Q 50 -20 50 0" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                           <!-- Tubing -->
+                           <path d="M 50 -40 L 50 0" stroke="#334155" stroke-width="2" opacity="0"/> 
+                           <path d="M 50 -40 L 50 -40" stroke="#3b82f6" stroke-width="2" />
+                           <!-- Micro Tubing -->
+                           <path d="M 50 -40 C 50 -40, 30 -40, 30 20" stroke="transparent" fill="none"/> <!-- spacer -->
+                           <path d="M 50 -40" stroke="#334155" stroke-width="2" fill="none"/> <!-- placeholder -->
+                           <path d="M 20 -40 L 20 240" transform="translate(-20, -240)" stroke="#334155" stroke-width="2" fill="none" opacity="0"/>
+                           
+                           <!-- Feeder Tube -->
+                           <path d="M 50 -40 L 50 20" transform="translate(0, -60)" stroke="transparent" /> <!-- logic placeholder -->
+                           <path d="M 50 240 L 50 280" stroke="transparent" />
+                       </g>
+                       
+                       <!-- Correct Plant Tubing Logic -->
+                       <!-- Line from Main to Pot 1 -->
+                       <path d="M 250 240 L 250 280 L 250 300" stroke="#334155" stroke-width="3" fill="none"/>
+                       <circle cx="250" cy="300" r="4" fill="#3b82f6" /> <!-- Emitter -->
+                       <text x="260" y="310" fill="#3b82f6" font-size="10">Emitter</text>
+                       
+                       <!-- Sensor 1 -->
+                       <rect x="230" y="290" width="10" height="40" fill="#facc15" stroke="#a16207" />
+                       <path d="M 235 290 C 235 250, 100 110, 100 110" stroke="#10b981" stroke-width="1" fill="none" /> <!-- Wire to box -->
+
+                       <!-- Plant 2 -->
+                       <g transform="translate(400, 280)">
+                            <path d="M 10 0 L 90 0 L 80 100 L 20 100 Z" fill="#d97706" />
+                            <circle cx="50" cy="-40" r="30" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                       </g>
+                       <path d="M 450 240 L 450 300" stroke="#334155" stroke-width="3" fill="none"/>
+                       <circle cx="450" cy="300" r="4" fill="#3b82f6" />
+                       
+                       <!-- Sensor 2 -->
+                       <rect x="430" y="290" width="10" height="40" fill="#facc15" stroke="#a16207" />
+                       <path d="M 435 290 C 435 200, 300 150, 150 70" stroke="#10b981" stroke-width="1" fill="none" />
+
+                       <!-- Plant 3 -->
+                       <g transform="translate(600, 280)">
+                            <path d="M 10 0 L 90 0 L 80 100 L 20 100 Z" fill="#d97706" />
+                            <path d="M 50 0 L 30 -60 L 70 -60 Z" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                            <path d="M 30 -60 L 10 -90" stroke="#15803d" stroke-width="2"/>
+                            <path d="M 70 -60 L 90 -90" stroke="#15803d" stroke-width="2"/>
+                       </g>
+                       <path d="M 650 240 L 650 300" stroke="#334155" stroke-width="3" fill="none"/>
+                       <circle cx="650" cy="300" r="4" fill="#3b82f6" />
+
+                       <!-- Labels -->
+                       <text x="140" y="90" fill="#ef4444" font-size="10">Control Wire</text>
+                       <text x="350" y="150" fill="#10b981" font-size="10">Sensor Data Wires</text>
+
+                   </svg>
+                </div>
+                <p class="text-sm text-slate-500 mt-2 italic">Figure 2.2: Physical layout. The controller stays dry. Water is distributed via a main line to individual pots.</p>
+            </div>
+        </section>
+
+        <!-- 3. Bill of Materials -->
+        <section id="bom">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-blue-500 pl-3">3. Bill of Materials</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- A. Electronics -->
+                <div class="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 font-bold text-slate-700 flex items-center">
+                        <i class="fas fa-plug mr-2 text-slate-500"></i> The Brain (Electronics)
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">ESP32 Dev Board</span>
+                            <span class="text-slate-500 text-xs">WROOM-32 (38-pin). The Wi-Fi controller.</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Buck Converter</span>
+                            <span class="text-slate-500 text-xs">LM2596 or MP1584. Steps 12V down to 5V.</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Relay Module (1-Channel)</span>
+                            <span class="text-slate-500 text-xs">5V Opto-isolated. The switch for the valve.</span>
+                        </li>
+                        <li class="p-3 bg-yellow-50">
+                            <span class="font-bold block text-red-600">Flyback Diode (1N4007)</span>
+                            <span class="text-slate-600 text-xs">CRITICAL. Prevents voltage spikes.</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Perfboard & Headers</span>
+                            <span class="text-slate-500 text-xs">For mounting. Socket the ESP32, don't solder it!</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- B. Plumbing -->
+                <div class="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 font-bold text-slate-700 flex items-center">
+                        <i class="fas fa-faucet mr-2 text-slate-500"></i> The Muscle (Plumbing)
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Solenoid Valve</span>
+                            <span class="text-slate-500 text-xs">12V DC, Normally Closed (NC), 1/2" Plastic.</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Power Supply</span>
+                            <span class="text-slate-500 text-xs">12V DC, 2A+ Adapter.</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Antelco Shrubblers</span>
+                            <span class="text-slate-500 text-xs">"Click" adjustable emitters for data logging.</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Distribution Tubing</span>
+                            <span class="text-slate-500 text-xs">1/4" tubing and barb adapters.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- C. Sensors -->
+                <div class="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 font-bold text-slate-700 flex items-center">
+                        <i class="fas fa-leaf mr-2 text-slate-500"></i> The Nerves (Sensors)
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Capacitive Soil Sensors</span>
+                            <span class="text-slate-500 text-xs">v1.2. Do NOT use resistive sensors (they corrode).</span>
+                        </li>
+                        <li class="p-3">
+                            <span class="font-bold block text-slate-800">Sensor Wire</span>
+                            <span class="text-slate-500 text-xs">3-core cable (22-24 AWG).</span>
+                        </li>
+                        <li class="p-3 bg-blue-50">
+                            <span class="font-bold block text-blue-800">Waterproofing</span>
+                            <span class="text-slate-600 text-xs">Clear nail polish or conformal coating.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Wiring Guide -->
+        <section id="wiring">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-blue-500 pl-3">4. Wiring & Assembly Logic</h2>
+            
+            <div class="space-y-6">
+                <!-- Step A -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="md:w-16 flex-shrink-0">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-lg">A</div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold text-slate-800">Power Regulation (12V &rarr; 5V)</h3>
+                        <p class="text-slate-600 mb-2">We have one plug (12V) but the ESP32 Brain only needs 5V. The Valve needs the full 12V.</p>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                            <li><strong>Split the Power:</strong> The 12V incoming line splits. One path goes to the Valve Relay. The other goes to the "Buck Converter."</li>
+                            <li><strong>Calibrate:</strong> <span class="bg-yellow-100 px-1 rounded">BEFORE connecting the ESP32</span>, power up the Buck Converter and use a multimeter. Turn the tiny screw until the output reads <strong>5.0V</strong>.</li>
+                            <li>Connect the 5V output to the ESP32 <span class="mono text-xs bg-slate-200 px-1 rounded">VIN</span> pin.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step B -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="md:w-16 flex-shrink-0">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-lg">B</div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold text-slate-800">The Solenoid Circuit (The Danger Zone)</h3>
+                        <p class="text-slate-600 mb-2">Solenoids create magnetic fields. When they turn off, that field collapses and shoots a "voltage spike" backward. We need to catch it.</p>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded mb-2">
+                            <h4 class="font-bold text-red-700 text-sm">CRITICAL: The Flyback Diode</h4>
+                            <p class="text-xs text-red-600 mt-1">
+                                Install the 1N4007 Diode across the solenoid terminals.
+                                <br><strong>Orientation:</strong> The Striped End (Cathode) faces the POSITIVE (12V) wire.
+                                <br>It sits "backwards" to block normal flow, but catches the backward spike to save your chip.
+                            </p>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                            <li>Connect 12V (+) to Relay COM (Common).</li>
+                            <li>Connect Relay NO (Normally Open) to Solenoid (+).</li>
+                            <li>Connect Solenoid (-) to Ground.</li>
+                            <li>Control Signal: Connect Relay Input to ESP32 <span class="mono text-xs bg-slate-200 px-1 rounded">GPIO 26</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step C -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="md:w-16 flex-shrink-0">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-lg">C</div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold text-slate-800">The Sensor Array</h3>
+                        <p class="text-slate-600 mb-2">These measure soil moisture voltage.</p>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                            <li><strong>Power:</strong> Connect Sensor VCC to ESP32 <span class="mono text-xs bg-slate-200 px-1 rounded">3.3V</span> (NOT 5V! 5V will distort readings).</li>
+                            <li><strong>Signal:</strong> Use ADC1 Pins only (Wi-Fi kills ADC2). Recommended: <span class="mono text-xs bg-slate-200 px-1 rounded">GPIO 32, 34, 35, 36, 39</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Pro Tips -->
+        <section id="tips" class="bg-slate-100 rounded-lg p-6 border border-slate-200">
+            <h3 class="font-bold text-slate-700 mb-4"><i class="fas fa-tools mr-2"></i>Assembly Tips</h3>
+            <div class="grid md:grid-cols-3 gap-6 text-sm text-slate-600">
+                <div>
+                    <strong class="block text-slate-800 mb-1">Waterproofing</strong>
+                    The electronics on top of capacitive sensors are exposed. Coat the top components (not the part in soil) with clear nail polish or conformal coating before use.
+                </div>
+                <div>
+                    <strong class="block text-slate-800 mb-1">Socketing</strong>
+                    Never solder the ESP32 directly to the perfboard. Solder "Female Headers" first, then plug the ESP32 in. This lets you replace the brain if you accidentally fry it.
+                </div>
+                <div>
+                    <strong class="block text-slate-800 mb-1">Cable Glands</strong>
+                    If putting this in a box, use PG7 cable glands for wire entry. It keeps humidity out of the electronics enclosure.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-8 text-center text-xs">
+        <p>Hydro-Logic Hardware Design v1.01</p>
+        <p class="mt-2 opacity-50">Build at your own risk. Double check all wiring with a multimeter.</p>
+    </footer>
+
+</body>
+</html>

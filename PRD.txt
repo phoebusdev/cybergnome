@@ -1,0 +1,55 @@
+Here is a structured, technical summary of your requirements designed to be pasted into other LLMs. It focuses on the functional constraints and the specific "Human-AI" feedback loop you want to establish, without prescribing specific hardware or code.
+
+---
+
+### Project Specification: AI-Integrated MVP Watering System
+
+**1. Project Objective**
+Build a barebones Minimum Viable Product (MVP) for an automated plant watering system. The system must expose a digital interface that allows an AI agent (running via terminal/CLI) to monitor soil conditions and control the watering schedule, while the human user manually handles the physical water distribution balance.
+
+**2. Physical Architecture**
+
+* **Water Source:** Single main water line controlled by one electronic solenoid valve (ON/OFF).
+* **Distribution:** The main line splits into multiple sub-lines, each leading to a different pot containing a different plant species.
+* **Flow Control:**
+* **Global:** The electronic valve controls the *total time* and *frequency* of water flow for the entire system.
+* **Local:** Each individual pot has a manual flow adjustment nozzle. The user will manually tighten/loosen these to restrict flow based on data.
+
+
+* **Sensing:** Each pot is equipped with a soil moisture sensor to log moisture retention and drying rates.
+
+**3. Software & Interface Requirements**
+
+* **Headless/API-First Design:** The system must not rely on a GUI dashboard. It must function as a local network resource accessible via the terminal (CLI).
+* **AI Agent Compatibility:** The interface must be optimized for interaction with an AI coding agent (specifically Claude Code).
+* **Required Endpoints/Capabilities:**
+* **Read (GET):** Retrieve a snapshot of current moisture levels across all sensors and the current valve status.
+* **Write (POST):**
+* Trigger an immediate "Water Now" event for a specific duration.
+* Update the automated schedule (Time of Day + Duration).
+
+
+
+
+* **Data Format:** Responses must be in a structured, machine-readable format (e.g., JSON) containing timestamps, pot IDs, and raw moisture values to allow the AI to calculate drying curves.
+
+**4. The Operational Feedback Loop**
+The system must support the following workflow:
+
+1. **Data Ingestion:** The AI agent queries the system via terminal to retrieve moisture logs.
+2. **AI Analysis:** The AI analyzes the data to determine:
+* If the *global* watering duration needs to change (e.g., "Water longer").
+* If the *local* flow distribution is uneven (e.g., "Pot A is getting too much water compared to Pot B").
+
+
+3. **Actionable Output:**
+* **Automated:** The AI updates the electronic valve schedule via the terminal.
+* **Manual:** The AI outputs specific instructions for the user (e.g., "Restrict flow on Pot A by 20%").
+
+
+
+**5. Constraints**
+
+* **Simplicity:** The solution must be an MVP. Avoid feature creep, complex databases, or unnecessary external cloud dependencies.
+* **Environment:** The user operates primarily in a CLI environment.
+* **Testing Focus:** The system is intended as a learning platform to test this specific feedback loop before adding further complexity.
